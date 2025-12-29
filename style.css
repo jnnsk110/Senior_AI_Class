@@ -1,0 +1,285 @@
+/* Base Reset & Setup */
+:root {
+    --primary-color: #D67D3E;
+    /* Warm Orange/Terracotta */
+    --accent-color: #8C9A5B;
+    /* Gentle Green */
+    --text-color: #333333;
+    --bg-color: #F9F8F4;
+    /* Off-white / Waspaer-like */
+    --white: #ffffff;
+    --font-base: 'Zen Maru Gothic', 'Hiragino Kaku Gothic ProN', sans-serif;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.8;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    /* Slightly larger for seniors */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+    background-color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    line-height: 1.4;
+}
+
+.logo-sub {
+    font-size: 1rem;
+    color: #666;
+    font-weight: normal;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 100%);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    color: #4E342E;
+}
+
+.hero-highlight {
+    display: block;
+    margin-top: 10px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.hero-text {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-line {
+    background-color: #06C755;
+    /* LINE Brand Color */
+    color: var(--white);
+    padding: 20px 60px;
+    font-size: 1.3rem;
+}
+
+/* Section Common */
+.section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin: 0 auto 40px;
+    border-bottom: 2px solid #ddd;
+    display: table;
+    padding-bottom: 10px;
+}
+
+/* Profile */
+.profile-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+@media (min-width: 600px) {
+    .profile-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .profile-image {
+        margin-right: 30px;
+        margin-bottom: 0;
+    }
+}
+
+.profile-image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--bg-color);
+    margin-bottom: 20px;
+}
+
+.profile-name {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.achievements {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.achievements li::before {
+    content: "✅ ";
+}
+
+/* Activities */
+.activity-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 600px) {
+    .activity-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.activity-item {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.activity-item:hover {
+    transform: translateY(-5px);
+}
+
+.activity-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.activity-item h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.activity-item p {
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+/* Voices */
+.voices {
+    background-color: #EFEBE9;
+}
+
+.voice-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.voice-card::before {
+    content: "“";
+    font-size: 4rem;
+    color: #ccc;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-family: serif;
+}
+
+.voice-text {
+    font-style: italic;
+    margin-bottom: 10px;
+    padding-left: 20px;
+}
+
+.voice-meta {
+    text-align: right;
+    font-weight: bold;
+    color: #666;
+}
+
+/* Contact */
+.contact {
+    text-align: center;
+    background-color: #F9F8F4;
+}
+
+.contact-lead {
+    margin-bottom: 30px;
+    display: inline-block;
+    text-align: center;
+}
+
+.contact-actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.site-footer {
+    background: #333;
+    color: #aaa;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.8rem;
+}
